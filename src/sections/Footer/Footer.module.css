@@ -1,0 +1,215 @@
+.footer {
+  position: relative;
+  padding-top: clamp(3rem, 6vw, 5rem);
+  background:
+    radial-gradient(50% 60% at 0% 0%, rgb(36 76 255 / 0.1), transparent 70%),
+    var(--c-black-2);
+  font-size: var(--fs-small);
+  color: var(--c-muted);
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../../assets/textures/tech-grid.svg');
+  -webkit-mask: linear-gradient(180deg, #000, transparent 70%);
+  mask: linear-gradient(180deg, #000, transparent 70%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.top {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  gap: 3rem 2.5rem;
+  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+
+.brand {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.logo {
+  width: min(100%, 340px);
+  height: auto;
+  margin-left: -0.75rem;
+}
+
+.claim {
+  max-width: 24rem;
+  font-size: 0.95rem;
+}
+
+.socials {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.social {
+  --cut: 7px;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--c-steel);
+  box-shadow: inset 0 0 0 1px var(--c-line);
+  clip-path: var(--chamfer);
+  color: var(--c-silver);
+  transition: background var(--t-fast), color var(--t-fast), transform var(--t-med) var(--ease-out);
+}
+
+.social:hover,
+.social:focus-visible {
+  background: var(--c-blue);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.socialIcon {
+  width: 19px;
+  height: 19px;
+  background: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.col {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  font-style: normal;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--f-condensed);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--c-silver);
+}
+
+.heading svg {
+  color: var(--c-cyan);
+}
+
+.links {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.links a,
+.contact a {
+  transition: color var(--t-fast);
+}
+
+.links a:hover,
+.contact a:hover {
+  color: var(--c-cyan);
+}
+
+.schedule {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.schedule dt {
+  color: var(--c-muted);
+}
+
+.schedule dd {
+  margin: 0;
+  font-family: var(--f-num);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--c-silver);
+}
+
+.contact {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.contact li {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+}
+
+.contact svg {
+  flex: none;
+  margin-top: 0.2rem;
+  color: var(--c-cyan);
+}
+
+.bottom {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding-block: 1.5rem 2rem;
+  border-top: 1px solid var(--c-line);
+  font-size: 0.8rem;
+}
+
+.disclaimer {
+  flex: 1 1 22rem;
+  color: var(--c-dim);
+}
+
+.credit {
+  font-family: var(--f-condensed);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.credit strong {
+  color: var(--c-silver);
+}
+
+.toTop {
+  --cut: 7px;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--c-silver);
+  background: var(--c-steel);
+  clip-path: var(--chamfer);
+  transition: background var(--t-fast);
+}
+
+.toTop:hover {
+  background: var(--c-blue);
+}
+
+@media (max-width: 1023px) {
+  .top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .top {
+    grid-template-columns: 1fr;
+  }
+}

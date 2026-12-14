@@ -1,0 +1,142 @@
+.finale {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 115vh;
+  padding-block: 10rem clamp(7rem, 12vw, 10rem);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--c-black);
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  filter: grayscale(1) contrast(1.2) brightness(0.75);
+  will-change: transform;
+}
+
+/* Contraluz azul desde arriba: recorta la silueta del atleta */
+.rim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(45% 50% at 50% 8%, rgb(101 217 255 / 0.4), transparent 70%),
+    radial-gradient(70% 60% at 50% 30%, rgb(36 76 255 / 0.45), transparent 75%);
+  mix-blend-mode: color-dodge;
+  opacity: 0.55;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, var(--c-black) 0%, rgb(8 9 12 / 0.2) 25%, rgb(8 9 12 / 0.15) 45%, rgb(8 9 12 / 0.85) 78%, var(--c-black) 100%),
+    radial-gradient(80% 70% at 50% 45%, transparent 40%, rgb(8 9 12 / 0.8) 100%);
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(55% 45% at 70% 20%, rgb(101 217 255 / 0.6), rgb(36 76 255 / 0.2) 50%, transparent 75%);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+.bolt {
+  top: 0;
+  right: 6%;
+  width: min(42vw, 520px);
+  height: 55%;
+  z-index: -1;
+}
+
+.content {
+  position: relative;
+}
+
+.title {
+  font-family: var(--f-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.86;
+}
+
+.small {
+  font-size: clamp(2rem, 5.6vw, 6rem);
+  color: var(--c-silver);
+}
+
+.big {
+  display: block;
+  margin-left: -0.04em;
+  font-size: clamp(4rem, 15.6vw, 17.5rem);
+  white-space: nowrap;
+  background: var(--metal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 20px 50px rgb(0 0 0 / 0.7));
+  will-change: letter-spacing;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.sub {
+  max-width: 30rem;
+  font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+  line-height: 1.4;
+  color: var(--c-silver);
+}
+
+/* Transición angular hacia el footer */
+.edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: clamp(3rem, 7vw, 6rem);
+}
+
+.edge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--c-black-2);
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+
+.edge svg {
+  z-index: 1;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 6px var(--c-cyan));
+}
+
+@media (max-width: 760px) {
+  .finale {
+    min-height: 100svh;
+  }
+
+  .photo {
+    object-position: 50% 15%;
+  }
+}

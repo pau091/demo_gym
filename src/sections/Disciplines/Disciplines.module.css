@@ -1,0 +1,361 @@
+.section {
+  position: relative;
+  padding-block: clamp(4rem, 8vw, 7rem) var(--section-pad);
+  background:
+    radial-gradient(50% 40% at 10% 30%, rgb(36 76 255 / 0.08), transparent 70%),
+    var(--c-black);
+}
+
+/* ---------- Cabecera ---------- */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 2rem 4rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.title {
+  margin-top: 1.5rem;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(3rem, 8.4vw, 8.75rem);
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.aside {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 30rem;
+  padding-bottom: 0.5rem;
+  color: var(--c-muted);
+}
+
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--f-condensed);
+  font-weight: 600;
+  font-size: var(--fs-label);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--c-silver);
+}
+
+.hint span {
+  width: 2rem;
+  height: 1px;
+  background: var(--c-cyan);
+}
+
+/* ---------- Paneles ---------- */
+.panels {
+  display: flex;
+  gap: 8px;
+  height: clamp(520px, 76vh, 760px);
+}
+
+.panel {
+  --cut: 18px;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(1.25rem, 2.2vw, 2rem);
+  overflow: hidden;
+  background: var(--c-steel);
+  clip-path: var(--chamfer);
+  transition: flex-grow 0.9s var(--ease-out);
+}
+
+.active {
+  flex-grow: 2.9;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.18);
+  filter: grayscale(0.75) brightness(0.42) contrast(1.1);
+  transition:
+    transform 1.4s var(--ease-out),
+    filter 0.9s var(--ease-out);
+}
+
+.active .media img {
+  transform: scale(1.03);
+  filter: grayscale(0.1) brightness(0.8) contrast(1.06);
+}
+
+/* Degradado de lectura + iluminación azul inferior */
+.media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgb(8 9 12 / 0.96) 0%, rgb(8 9 12 / 0.55) 38%, rgb(8 9 12 / 0.05) 70%),
+    radial-gradient(70% 40% at 20% 100%, rgb(36 76 255 / 0.4), transparent 70%);
+  opacity: 0.92;
+  transition: opacity 0.9s var(--ease-out);
+}
+
+/* Borde iluminado */
+.edge {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--c-line);
+  transition: box-shadow 0.7s var(--ease-out);
+}
+
+.edge::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--c-blue), var(--c-cyan), #fff 70%, transparent);
+  box-shadow: 0 0 18px var(--c-cyan);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s var(--ease-out);
+}
+
+.active .edge {
+  box-shadow:
+    inset 0 0 0 1px rgb(101 217 255 / 0.55),
+    inset 0 0 70px rgb(36 76 255 / 0.28);
+}
+
+.active .edge::before {
+  transform: scaleX(1);
+}
+
+.num {
+  position: absolute;
+  top: clamp(1rem, 2vw, 1.6rem);
+  left: clamp(1.25rem, 2.2vw, 2rem);
+  z-index: 2;
+  font-family: var(--f-num);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 3.4vw, 3.4rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(232 235 240 / 0.55);
+  transition: color 0.6s var(--ease-out), -webkit-text-stroke-color 0.6s;
+}
+
+.active .num {
+  color: var(--c-cyan);
+  -webkit-text-stroke-color: transparent;
+  text-shadow: 0 0 24px rgb(101 217 255 / 0.45);
+}
+
+/* Título vertical (panel cerrado) */
+.vertical {
+  position: absolute;
+  left: clamp(1.1rem, 2vw, 1.75rem);
+  bottom: clamp(1.25rem, 2.2vw, 2rem);
+  z-index: 2;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--f-display);
+  font-size: clamp(1.6rem, 2.3vw, 2.3rem);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--c-silver);
+  transition: opacity 0.4s var(--ease-out), transform 0.6s var(--ease-out);
+}
+
+.active .vertical {
+  opacity: 0;
+  transform: rotate(180deg) translateY(-1.5rem);
+}
+
+.name,
+.body {
+  position: relative;
+  z-index: 2;
+  width: clamp(16rem, 30vw, 26rem);
+}
+
+.name {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.4vw, 3.4rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 0.5s var(--ease-out),
+    transform 0.8s var(--ease-out);
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  text-align: left;
+  text-transform: inherit;
+  font: inherit;
+  line-height: inherit;
+}
+
+/* Todo el panel es interactivo */
+.trigger::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.trigger:focus-visible {
+  outline: none;
+}
+
+.panel:has(.trigger:focus-visible) {
+  outline: 2px solid var(--c-cyan);
+  outline-offset: -2px;
+}
+
+.plus {
+  display: none;
+  flex: none;
+  color: var(--c-cyan);
+  transition: transform var(--t-med) var(--ease-out);
+}
+
+.body {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 0.5s var(--ease-out),
+    transform 0.8s var(--ease-out);
+}
+
+.active .name,
+.active .body {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.25s;
+}
+
+.active .body {
+  transition-delay: 0.35s;
+}
+
+.motto {
+  font-family: var(--f-condensed);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--c-cyan);
+}
+
+.desc {
+  color: var(--c-silver);
+  opacity: 0.86;
+  font-size: 0.98rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.tags li {
+  --cut: 6px;
+  padding: 0.4rem 0.7rem;
+  font-family: var(--f-condensed);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: rgb(8 9 12 / 0.55);
+  box-shadow: inset 0 0 0 1px var(--c-line-strong);
+  clip-path: var(--chamfer);
+}
+
+/* ---------- Tablet y móvil: acordeón táctil ---------- */
+@media (max-width: 899px) {
+  .head {
+    grid-template-columns: 1fr;
+  }
+
+  .panels {
+    flex-direction: column;
+    height: auto;
+    gap: 6px;
+  }
+
+  .panel {
+    flex: none;
+    height: 7.25rem;
+    justify-content: flex-start;
+    padding-top: 2.6rem;
+    transition: height 0.75s var(--ease-out);
+  }
+
+  .active {
+    height: 28rem;
+  }
+
+  .num {
+    top: 1rem;
+    font-size: 1.3rem;
+  }
+
+  .vertical {
+    display: none;
+  }
+
+  .name,
+  .body {
+    width: auto;
+  }
+
+  .name {
+    opacity: 1;
+    transform: none;
+    font-size: clamp(1.7rem, 7vw, 2.4rem);
+  }
+
+  .plus {
+    display: block;
+  }
+
+  .active .plus {
+    transform: rotate(45deg);
+  }
+
+  .body {
+    max-width: 34rem;
+  }
+
+  .media img {
+    object-position: 50% 40% !important;
+  }
+}

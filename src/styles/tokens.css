@@ -1,0 +1,64 @@
+/* ==========================================================================
+   STRONGEST · Design tokens
+   Colores, tipografías, espacios y curvas centralizados.
+   ========================================================================== */
+:root {
+  /* Paleta obligatoria */
+  --c-black: #08090c;      /* Negro profundo  */
+  --c-steel: #171b24;      /* Gris industrial */
+  --c-blue: #244cff;       /* Azul eléctrico  */
+  --c-cyan: #65d9ff;       /* Cian luminoso   */
+  --c-silver: #e8ebf0;     /* Plata metálica  */
+
+  /* Derivados */
+  --c-black-2: #0c0e13;
+  --c-steel-2: #10131a;
+  --c-steel-3: #222836;
+  --c-muted: #a3abba;                       /* 8.6:1 sobre --c-black */
+  --c-dim: #6f7889;
+  --c-line: rgb(232 235 240 / 0.1);
+  --c-line-strong: rgb(232 235 240 / 0.22);
+  --c-blue-glow: rgb(36 76 255 / 0.45);
+  --c-cyan-glow: rgb(101 217 255 / 0.55);
+
+  /* Degradados metálicos */
+  --metal: linear-gradient(180deg, #ffffff 0%, #e8ebf0 38%, #8d95a5 52%, #d9dde5 66%, #ffffff 100%);
+  --metal-edge: linear-gradient(135deg, #f4f6f9 0%, #6c7586 28%, #e8ebf0 48%, #3b4354 70%, #c8ced8 100%);
+  --steel-depth: radial-gradient(120% 80% at 50% 0%, #171b24 0%, #0c0e13 55%, #08090c 100%);
+
+  /* Tipografías */
+  --f-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --f-condensed: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --f-body: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-num: 'Rajdhani', 'Barlow Condensed', sans-serif;
+
+  /* Escala */
+  --fs-hero: clamp(2.75rem, 7.2vw, 7.5rem);
+  --fs-h2: clamp(2.6rem, 6.4vw, 6.75rem);
+  --fs-h3: clamp(1.6rem, 2.6vw, 2.5rem);
+  --fs-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --fs-small: 0.875rem;
+  --fs-label: 0.8125rem;
+
+  /* Layout */
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --max-w: 1440px;
+  --nav-h: 76px;
+  --section-pad: clamp(6rem, 12vw, 11rem);
+
+  /* Forma: cortes angulares inspirados en las terminaciones del logo */
+  --cut: 14px;
+  --chamfer: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 200ms;
+  --t-med: 450ms;
+  --t-slow: 800ms;
+
+  --z-nav: 50;
+  --z-menu: 60;
+  --z-modal: 80;
+  --z-intro: 100;
+}

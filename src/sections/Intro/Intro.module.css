@@ -1,0 +1,124 @@
+@property --angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+/* Dos placas de acero que se separan para revelar el hero */
+.half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background:
+    radial-gradient(70% 90% at 50% 100%, #131722 0%, #08090c 70%),
+    var(--c-black);
+}
+
+.top {
+  top: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 3vw));
+}
+
+.bottom {
+  bottom: 0;
+  background:
+    radial-gradient(70% 90% at 50% 0%, #131722 0%, #08090c 70%),
+    var(--c-black);
+  clip-path: polygon(0 calc(-3vw + 1px), 100% 0, 100% 100%, 0 100%);
+  height: calc(50.5% + 3vw);
+}
+
+.top::after,
+.bottom::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--c-cyan), transparent);
+  opacity: var(--seam, 0);
+}
+
+.top::after {
+  bottom: 1.5vw;
+  transform: rotate(-1.7deg);
+}
+
+.bottom::before {
+  top: 1.5vw;
+  transform: rotate(-1.7deg);
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(40% 45% at 50% 50%, rgb(101 217 255 / 0.55), rgb(36 76 255 / 0.18) 50%, transparent 75%);
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.mark {
+  position: relative;
+  height: min(40vh, 320px);
+  aspect-ratio: 715 / 897;
+  will-change: transform, clip-path;
+}
+
+.mark img {
+  width: 100%;
+  height: 100%;
+}
+
+/* Reflejo metálico limitado a la silueta de la S */
+.shine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask: url('../../assets/logos/strongest-isotipo-mask.png') center / 100% 100% no-repeat;
+  mask: url('../../assets/logos/strongest-isotipo-mask.png') center / 100% 100% no-repeat;
+  mix-blend-mode: overlay;
+}
+
+.band {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent 0%, rgb(255 255 255 / 0.95) 50%, transparent 100%);
+
+}
+
+/* Destello eléctrico que recorre los bordes */
+.edgeWrap {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px var(--c-cyan)) drop-shadow(0 0 12px var(--c-blue));
+}
+
+.edge {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    from var(--angle) at 50% 50%,
+    transparent 0deg,
+    transparent 250deg,
+    rgb(36 76 255 / 0.8) 300deg,
+    var(--c-cyan) 335deg,
+    #ffffff 352deg,
+    transparent 360deg
+  );
+  -webkit-mask: url('../../assets/logos/strongest-isotipo-edge.png') center / 100% 100% no-repeat;
+  mask: url('../../assets/logos/strongest-isotipo-edge.png') center / 100% 100% no-repeat;
+}

@@ -1,0 +1,32 @@
+.bolt {
+  position: absolute;
+  pointer-events: none;
+  overflow: visible;
+  opacity: 0;
+  visibility: hidden;
+  filter: drop-shadow(0 0 6px var(--c-cyan)) drop-shadow(0 0 18px var(--c-blue));
+}
+
+.bolt path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.glow {
+  stroke: var(--c-cyan);
+  stroke-width: 3.2;
+  opacity: 0.55;
+}
+
+.core {
+  stroke: #f2fbff;
+  stroke-width: 1.3;
+}
+
+.fork {
+  stroke: var(--c-cyan);
+  stroke-width: 1;
+  opacity: 0.8;
+}

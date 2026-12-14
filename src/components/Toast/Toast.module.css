@@ -1,0 +1,34 @@
+.region {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: calc(var(--z-modal) + 1);
+  transform: translateX(-50%);
+  pointer-events: none;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+}
+
+.toast {
+  --cut: 10px;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.2rem;
+  background: rgb(23 27 36 / 0.95);
+  box-shadow: inset 0 0 0 1px var(--c-line-strong), 0 20px 50px rgb(0 0 0 / 0.5);
+  clip-path: var(--chamfer);
+  font-size: var(--fs-small);
+  animation: toast 3.2s var(--ease-out) both;
+}
+
+.toast svg {
+  flex: none;
+  color: var(--c-cyan);
+}
+
+@keyframes toast {
+  0% { opacity: 0; transform: translateY(16px); }
+  10%, 85% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(8px); }
+}
