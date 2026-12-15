@@ -126,10 +126,10 @@ export function Facilities() {
       <div className={styles.pin}>
         <div className={`st-container ${styles.head}`}>
           <div>
-            <SectionTag index="04" label="Instalaciones" />
+            <SectionTag index="IV" label="Instalaciones · El templo" />
             <h2 id="instalaciones-title" className={styles.title}>
               <span className="st-lm"><span className="st-lm__in">El territorio</span></span>
-              <span className="st-lm"><span className="st-lm__in">de los <em className={styles.em}>fuertes.</em></span></span>
+              <span className="st-lm"><span className="st-lm__in">de los <em className="st-gothic st-chrome">fuertes.</em></span></span>
             </h2>
           </div>
 

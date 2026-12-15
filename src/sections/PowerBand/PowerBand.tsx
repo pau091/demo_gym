@@ -3,7 +3,7 @@ import { gsap, MQ } from '../../animations/gsap';
 import { useGsap } from '../../hooks/useGsap';
 import styles from './PowerBand.module.css';
 
-const WORDS = ['No excuses', 'Pure power', 'Forged by discipline', 'Train hard', 'Rise again'];
+const WORDS = ['Sin excusas', 'Sangre y hierro', 'Forged by discipline', 'El dolor es progreso', 'Nacidos para levantar'];
 
 function Row({ outline = false }: { outline?: boolean }) {
   const items = [...WORDS, ...WORDS];

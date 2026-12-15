@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { NAV_LINKS } from '../../data/navigation';
 import { CONTACT, SCHEDULE } from '../../data/contact';
-import { Isotipo } from '../../components/Logo/Logo';
+import { Emblem } from '../../components/Logo/Logo';
 import { Button } from '../../components/Button/Button';
 import { gsap, prefersReducedMotion } from '../../animations/gsap';
 import { useGsap } from '../../hooks/useGsap';
@@ -79,8 +79,8 @@ export function Navbar() {
   return (
     <header ref={rootRef} className={`${styles.header} ${scrolled ? styles.scrolled : ''} ${open ? styles.isOpen : ''}`}>
       <div className={`st-container ${styles.bar}`}>
-        <a href="#inicio" className={styles.brand} onClick={go('inicio')} aria-label="STRONGEST — ir al inicio">
-          <Isotipo className={styles.isotipo} priority />
+        <a href="#inicio" className={styles.brand} onClick={go('inicio')} aria-label="ST GYM · STRONGEST — ir al inicio">
+          <Emblem className={styles.isotipo} priority />
         </a>
 
         <nav className={styles.nav} aria-label="Principal">

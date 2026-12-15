@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import isotipo from '../../assets/logos/strongest-isotipo.webp';
+import emblem from '../../assets/logos/st-gym-emblem.webp';
 import { gsap, prefersReducedMotion } from '../../animations/gsap';
 import { useGsap } from '../../hooks/useGsap';
 import styles from './Intro.module.css';
@@ -77,7 +77,7 @@ export function Intro({ onReveal }: IntroProps) {
       <div className={`${styles.half} ${styles.bottom}`} />
       <div className={styles.flash} />
       <div className={styles.mark}>
-        <img src={isotipo} alt="" width={715} height={897} decoding="async" fetchPriority="high" />
+        <img src={emblem} alt="" width={854} height={462} decoding="async" fetchPriority="high" />
         <span className={styles.shine}>
           <span className={styles.band} />
         </span>

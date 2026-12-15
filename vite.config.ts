@@ -40,7 +40,7 @@ export default defineConfig({
     emptyOutDir: false,
     assetsDir: staticDir,
     // Las máscaras de la intro van embebidas: con file:// el navegador no las aplicaría.
-    assetsInlineLimit: (file) => (/isotipo-(mask|edge)\.png$/.test(file) ? true : undefined),
+    assetsInlineLimit: (file) => (/st-gym-emblem-(mask|edge)\.png$/.test(file) ? true : undefined),
     chunkSizeWarningLimit: 700,
     rollupOptions: {
       output: { format: 'iife', inlineDynamicImports: true },

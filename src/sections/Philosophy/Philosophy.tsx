@@ -9,9 +9,9 @@ import { useGsap } from '../../hooks/useGsap';
 import styles from './Philosophy.module.css';
 
 const PILLARS = [
-  { n: '01', title: 'Disciplina', text: 'Aparecer incluso los días en que no hay ganas.' },
-  { n: '02', title: 'Constancia', text: 'Pequeños avances, sumados todos los días.' },
-  { n: '03', title: 'Superación', text: 'Tu marca de ayer es tu único rival de hoy.' },
+  { n: 'I', title: 'Disciplina', text: 'Aparecer incluso los días en que no hay ganas.' },
+  { n: 'II', title: 'Sacrificio', text: 'Cada gota de sudor es una deuda que el cuerpo paga en fuerza.' },
+  { n: 'III', title: 'Dominio', text: 'Tu marca de ayer es tu único rival de hoy.' },
 ];
 
 export function Philosophy() {
@@ -55,7 +55,7 @@ export function Philosophy() {
       <p className={styles.bgWord} aria-hidden="true">Disciplina</p>
 
       <div className={`st-container ${styles.grid}`}>
-        <SectionTag index="02" label="Nosotros · Filosofía" className={styles.tag} />
+        <SectionTag index="II" label="Nosotros · El credo" className={styles.tag} />
 
         <figure className={styles.figure}>
           <div className={styles.frame}>
@@ -76,7 +76,7 @@ export function Philosophy() {
           <span className={`${styles.corner} ${styles.cornerTl}`} aria-hidden="true" />
           <span className={`${styles.corner} ${styles.cornerBr}`} aria-hidden="true" />
           <figcaption className={styles.caption}>
-            <span>Fig. 02</span> Constancia, todos los días
+            <span>Fig. II</span> Devoción al hierro
           </figcaption>
         </figure>
 
@@ -84,7 +84,7 @@ export function Philosophy() {
           <h2 id="filosofia-title" className={styles.title}>
             <span className="st-lm"><span className="st-lm__in">La fuerza</span></span>
             <span className="st-lm"><span className="st-lm__in">no se hereda.</span></span>
-            <span className="st-lm"><span className={`st-lm__in ${styles.metal}`}>Se construye.</span></span>
+            <span className="st-lm"><span className="st-lm__in"><span className="st-gothic st-chrome">Se construye.</span></span></span>
           </h2>
 
           <div className={styles.copy}>
@@ -93,7 +93,7 @@ export function Philosophy() {
             </p>
             <p>
               Se forja repetición tras repetición, con método, paciencia y la decisión de volver mañana. Aquí no venimos a
-              impresionar a nadie: venimos a entrenar con disciplina, medir el progreso y celebrar cada kilo que antes parecía imposible.
+              impresionar a nadie: venimos a sufrir con método, entrenar con disciplina, medir el progreso y celebrar cada kilo que antes parecía imposible.
             </p>
           </div>
 

@@ -39,6 +39,7 @@ export default function App() {
       </main>
       <Footer />
       <div className="st-grain" aria-hidden="true" />
+      <div className="st-scratches" aria-hidden="true" />
     </DemoActionsProvider>
   );
 }

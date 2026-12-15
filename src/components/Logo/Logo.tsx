@@ -1,7 +1,7 @@
 import wordmark from '../../assets/logos/strongest-wordmark.webp';
 import wordmarkSm from '../../assets/logos/strongest-wordmark-sm.webp';
-import isotipo from '../../assets/logos/strongest-isotipo.webp';
-import isotipoSm from '../../assets/logos/strongest-isotipo-sm.webp';
+import emblem from '../../assets/logos/st-gym-emblem.webp';
+import emblemSm from '../../assets/logos/st-gym-emblem-sm.webp';
 
 interface LogoProps {
   className?: string;
@@ -29,16 +29,16 @@ export function Wordmark({ className, priority, alt = 'STRONGEST' }: LogoProps) 
   );
 }
 
-/** Isotipo S (versión transparente del original). */
-export function Isotipo({ className, priority, alt = '' }: LogoProps) {
+/** Emblema abreviado ST GYM (recorte transparente del logo original). */
+export function Emblem({ className, priority, alt = '' }: LogoProps) {
   return (
     <img
       className={className}
-      src={isotipoSm}
-      srcSet={`${isotipoSm} 220w, ${isotipo} 715w`}
-      sizes="(max-width: 760px) 40vw, 220px"
-      width={715}
-      height={897}
+      src={emblemSm}
+      srcSet={`${emblemSm} 340w, ${emblem} 854w`}
+      sizes="(max-width: 760px) 40vw, 200px"
+      width={854}
+      height={462}
       alt={alt}
       loading={priority ? 'eager' : 'lazy'}
       decoding="async"

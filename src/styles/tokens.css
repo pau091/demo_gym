@@ -28,6 +28,7 @@
 
   /* Tipografías */
   --f-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --f-gothic: 'Grenze Gotisch', 'Old English Text MT', serif;
   --f-condensed: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --f-body: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-num: 'Rajdhani', 'Barlow Condensed', sans-serif;

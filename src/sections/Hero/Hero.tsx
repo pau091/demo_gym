@@ -103,6 +103,12 @@ export function Hero({ ready }: HeroProps) {
             decoding="async"
           />
         </div>
+        <div className={`st-halo ${styles.halo}`} aria-hidden="true">
+          <span className="st-halo__rays" />
+          <span className="st-halo__ring" />
+          <span className="st-halo__ring st-halo__ring--thin" />
+          <span className="st-halo__ring st-halo__ring--dash" />
+        </div>
         <div className={styles.light} />
         <div className={styles.shade} />
       </div>
@@ -111,7 +117,7 @@ export function Hero({ ready }: HeroProps) {
 
       <div className={`st-container ${styles.content}`}>
         <p className={styles.eyebrow}>
-          <span className={styles.dot} aria-hidden="true" /> Centro de alto rendimiento
+          <span className={styles.dot} aria-hidden="true" /> Templo de hierro · Alto rendimiento
         </p>
 
         <div
@@ -126,11 +132,11 @@ export function Hero({ ready }: HeroProps) {
 
         <h1 id="hero-title" className={styles.title}>
           <span className="st-lm"><span className="st-lm__in">Forged by</span></span>
-          <span className="st-lm"><span className={`st-lm__in ${styles.titleMetal}`}>discipline.</span></span>
+          <span className="st-lm"><span className="st-lm__in"><span className="st-gothic st-chrome">Discipline.</span></span></span>
         </h1>
 
         <p className={styles.lead}>
-          No se trata de ser más fuerte que los demás. <strong>Se trata de superar a quien eras ayer.</strong>
+          Aquí nadie viene a intentarlo. Se viene a ganárselo: hierro, sudor y disciplina hasta que el cuerpo obedezca. <strong>Tu único rival es quien eras ayer.</strong>
         </p>
 
         <div className={styles.actions}>
@@ -144,7 +150,7 @@ export function Hero({ ready }: HeroProps) {
       </div>
 
       <p className={styles.side} aria-hidden="true">
-        EST. 2026 <span>—</span> Medellín <span>—</span> CO
+        Sine dolore nihil <span>—</span> Est. 2026 <span>—</span> Medellín
       </p>
 
       <div className={`st-container ${styles.meta}`}>

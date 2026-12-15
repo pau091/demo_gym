@@ -34,7 +34,7 @@ src/
   index.html    plantilla HTML de origen
   animations/   gsap.ts (registro y media queries), reveal.ts, electric.ts, scroll.ts
   assets/
-    logos/        logos transparentes (webp/png), máscara y borde del isotipo para la intro, favicon
+    logos/        logos transparentes (webp/png), emblema ST GYM con su máscara y borde para la intro, favicon
     athletes/     hero, filosofía y cierre
     training/     paneles de disciplinas
     facilities/   galería de instalaciones (versión grande + -sm)
@@ -71,10 +71,11 @@ Si se reemplazan, conviene mantener el mismo nombre y un tamaño similar:
 
 Los logos son versiones transparentes de los originales entregados:
 - `strongest-wordmark` se separó del fondo negro.
-- `strongest-isotipo` se separó del fondo claro.
+- `st-gym-emblem` es el emblema ST GYM (letras y mancuerna) recortado del logo ilustrado; se usa en la barra, la intro y el favicon.
+- `athletes/st-gym-athlete` es el atleta del mismo logo ilustrado; aparece en el cierre.
 
 Si existen los archivos vectoriales o PNG transparentes oficiales, reemplaza esos dos archivos.
-Si el isotipo cambia, también hay que regenerar `strongest-isotipo-mask.png` y `strongest-isotipo-edge.png`. La intro los usa para el reflejo y el destello eléctrico.
+Si el emblema cambia, también hay que regenerar `st-gym-emblem-mask.png` y `st-gym-emblem-edge.png` (PNG con canal alfa). La intro los usa para el reflejo y el destello eléctrico.
 
 Los datos de contacto, los horarios y los precios son ficticios.
 

@@ -15,13 +15,54 @@
   z-index: -2;
 }
 
-.photo {
+/* Capilla oscura: haces de luz verticales desde arriba */
+.rays {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 55% at 62% 0%, rgb(36 76 255 / 0.35), transparent 70%),
+    var(--c-black);
+}
+
+/* Atleta ilustrado del logo ST GYM, como figura central del templo */
+.figureWrap {
+  position: absolute;
+  z-index: -1;
+  top: 4%;
+  left: 62%;
+  width: min(46vw, 760px);
+  aspect-ratio: 894 / 900;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.figure {
+  position: relative;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 22%;
-  filter: grayscale(1) contrast(1.2) brightness(0.75);
+  -webkit-mask: radial-gradient(58% 56% at 52% 46%, #000 52%, transparent 100%);
+  mask: radial-gradient(58% 56% at 52% 46%, #000 52%, transparent 100%);
+  filter: contrast(1.08) drop-shadow(0 0 40px rgb(36 76 255 / 0.25));
   will-change: transform;
+}
+
+.halo {
+  inset: 2% 4% auto;
+  width: 92%;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  font-family: var(--f-condensed);
+  font-weight: 600;
+  font-size: var(--fs-label);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--c-cyan);
 }
 
 /* Contraluz azul desde arriba: recorta la silueta del atleta */
@@ -38,8 +79,10 @@
 .shade {
   position: absolute;
   inset: 0;
+  z-index: 1;
+  pointer-events: none;
   background:
-    linear-gradient(180deg, var(--c-black) 0%, rgb(8 9 12 / 0.2) 25%, rgb(8 9 12 / 0.15) 45%, rgb(8 9 12 / 0.85) 78%, var(--c-black) 100%),
+    linear-gradient(180deg, var(--c-black) 0%, transparent 18%, transparent 55%, rgb(8 9 12 / 0.7) 82%, var(--c-black) 100%),
     radial-gradient(80% 70% at 50% 45%, transparent 40%, rgb(8 9 12 / 0.8) 100%);
 }
 
@@ -80,11 +123,7 @@
   margin-left: -0.04em;
   font-size: clamp(4rem, 15.6vw, 17.5rem);
   white-space: nowrap;
-  background: var(--metal);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 20px 50px rgb(0 0 0 / 0.7));
+  line-height: 0.95;
   will-change: letter-spacing;
 }
 
@@ -136,7 +175,10 @@
     min-height: 100svh;
   }
 
-  .photo {
-    object-position: 50% 15%;
+  .figureWrap {
+    top: 3%;
+    left: 50%;
+    width: min(118vw, 560px);
+    opacity: 0.85;
   }
 }

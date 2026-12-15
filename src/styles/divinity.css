@@ -1,0 +1,129 @@
+/* ==========================================================================
+   STRONGEST · Capa "divinity"
+   Estética de templo de hierro: tipografía gótica, halos, rayos de luz y
+   textura gastada. Se combina con los tokens y la base existentes.
+   ========================================================================== */
+
+/* Palabra gótica de acento: se usa en la línea más emotiva de cada titular */
+.st-gothic {
+  display: inline-block;
+  font-family: var(--f-gothic);
+  font-weight: 800;
+  font-size: 1.14em;
+  line-height: 0.9;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Cromo frío con filo azul, para la letra gótica */
+.st-chrome {
+  padding: 0.14em 0.06em 0.2em 0;
+  margin: -0.14em 0 -0.2em;
+  background: linear-gradient(180deg, #ffffff 0%, #e8ebf0 34%, #7f8899 50%, #c9d6ff 62%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   Halo: anillos concéntricos (eco del círculo del logo) + rayos de luz
+   Uso: <div class="st-halo"><span class="st-halo__rays"></span>
+        <span class="st-halo__ring"></span><span class="st-halo__ring st-halo__ring--dash"></span></div>
+   -------------------------------------------------------------------------- */
+.st-halo {
+  position: absolute;
+  aspect-ratio: 1;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.st-halo__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgb(101 217 255 / 0.85);
+  box-shadow:
+    0 0 18px rgb(101 217 255 / 0.55),
+    0 0 60px rgb(36 76 255 / 0.45),
+    inset 0 0 26px rgb(36 76 255 / 0.4);
+  /* El anillo se abre como el del logo: arco incompleto */
+  -webkit-mask: conic-gradient(from 200deg, transparent 0deg 34deg, #000 70deg 300deg, transparent 336deg);
+  mask: conic-gradient(from 200deg, transparent 0deg 34deg, #000 70deg 300deg, transparent 336deg);
+}
+
+.st-halo__ring--dash {
+  inset: -7%;
+  border: 1px dashed rgb(232 235 240 / 0.28);
+  box-shadow: none;
+  -webkit-mask: none;
+  mask: none;
+  animation: st-spin 60s linear infinite;
+}
+
+.st-halo__ring--thin {
+  inset: 9%;
+  border-width: 1px;
+  border-color: rgb(36 76 255 / 0.7);
+  box-shadow: 0 0 22px rgb(36 76 255 / 0.4);
+  animation: st-spin 40s linear infinite reverse;
+}
+
+/* Rayos de luz divina, muy lentos */
+.st-halo__rays {
+  position: absolute;
+  inset: -60%;
+  z-index: -1;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgb(101 217 255 / 0.06) 0deg 1.6deg,
+    transparent 1.6deg 7.5deg
+  );
+  -webkit-mask: radial-gradient(closest-side, #000 10%, rgb(0 0 0 / 0.35) 40%, transparent 75%);
+  mask: radial-gradient(closest-side, #000 10%, rgb(0 0 0 / 0.35) 40%, transparent 75%);
+  animation: st-spin 120s linear infinite;
+  mix-blend-mode: screen;
+}
+
+@keyframes st-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Separador sagrado: ✦ entre líneas */
+.st-star {
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  background: currentColor;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+
+/* Textura gastada global (rayones finos) sobre el grano existente */
+.st-scratches {
+  position: fixed;
+  inset: 0;
+  z-index: 89;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url('../assets/textures/scratches.svg');
+  background-size: 900px;
+  mix-blend-mode: screen;
+}
+
+/* Viñeta de capilla: bordes oscuros que concentran la luz al centro */
+.st-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgb(0 0 0 / 0.75) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-halo__rays,
+  .st-halo__ring--dash,
+  .st-halo__ring--thin {
+    animation: none;
+  }
+}

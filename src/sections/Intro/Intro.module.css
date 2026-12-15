@@ -69,8 +69,8 @@
 
 .mark {
   position: relative;
-  height: min(40vh, 320px);
-  aspect-ratio: 715 / 897;
+  width: min(80vw, 600px);
+  aspect-ratio: 854 / 462;
   will-change: transform, clip-path;
 }
 
@@ -84,8 +84,8 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  -webkit-mask: url('../../assets/logos/strongest-isotipo-mask.png') center / 100% 100% no-repeat;
-  mask: url('../../assets/logos/strongest-isotipo-mask.png') center / 100% 100% no-repeat;
+  -webkit-mask: url('../../assets/logos/st-gym-emblem-mask.png') center / 100% 100% no-repeat;
+  mask: url('../../assets/logos/st-gym-emblem-mask.png') center / 100% 100% no-repeat;
   mix-blend-mode: overlay;
 }
 
@@ -119,6 +119,6 @@
     #ffffff 352deg,
     transparent 360deg
   );
-  -webkit-mask: url('../../assets/logos/strongest-isotipo-edge.png') center / 100% 100% no-repeat;
-  mask: url('../../assets/logos/strongest-isotipo-edge.png') center / 100% 100% no-repeat;
+  -webkit-mask: url('../../assets/logos/st-gym-emblem-edge.png') center / 100% 100% no-repeat;
+  mask: url('../../assets/logos/st-gym-emblem-edge.png') center / 100% 100% no-repeat;
 }

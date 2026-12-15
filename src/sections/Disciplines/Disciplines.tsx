@@ -44,10 +44,10 @@ export function Disciplines() {
       <div className="st-container">
         <div className={styles.head}>
           <div>
-            <SectionTag index="03" label="Entrenamientos" />
+            <SectionTag index="III" label="Entrenamientos · Los ritos" />
             <h2 id="disciplinas-title" className={styles.title}>
               <span className="st-lm"><span className="st-lm__in">Tu cuerpo.</span></span>
-              <span className="st-lm"><span className="st-lm__in st-outline">Tus reglas.</span></span>
+              <span className="st-lm"><span className="st-lm__in"><span className="st-gothic st-chrome">Tus reglas.</span></span></span>
             </h2>
           </div>
           <div className={styles.aside}>

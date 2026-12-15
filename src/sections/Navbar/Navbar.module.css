@@ -47,17 +47,17 @@
 
 .isotipo {
   width: auto;
-  height: 46px;
-  filter: drop-shadow(0 4px 12px rgb(0 0 0 / 0.5));
+  height: 54px;
+  filter: drop-shadow(0 4px 14px rgb(0 0 0 / 0.6)) drop-shadow(0 0 10px rgb(36 76 255 / 0.35));
   transition: transform var(--t-med) var(--ease-out), height var(--t-med) var(--ease-out);
 }
 
 .scrolled .isotipo {
-  height: 40px;
+  height: 46px;
 }
 
 .brand:hover .isotipo {
-  transform: rotate(-4deg) scale(1.06);
+  transform: rotate(-3deg) scale(1.07);
 }
 
 .nav {

@@ -45,10 +45,10 @@ export function Memberships() {
       <div className="st-container">
         <div className={styles.head}>
           <div>
-            <SectionTag index="05" label="Membresías" />
+            <SectionTag index="V" label="Membresías · El pacto" />
             <h2 id="membresias-title" className={styles.title}>
               <span className="st-lm"><span className="st-lm__in">Invierte en tu</span></span>
-              <span className="st-lm"><span className="st-lm__in st-metal">mejor versión.</span></span>
+              <span className="st-lm"><span className="st-lm__in"><span className="st-gothic st-chrome">mejor versión.</span></span></span>
             </h2>
           </div>
           <p className={styles.aside}>
